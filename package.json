@@ -21,7 +21,8 @@
     "test:client": "npm run test -w client",
     "test:e2e": "playwright test -c e2e/playwright.config.ts",
     "test": "npm run test:unit && npm run test:api && npm run test:client",
-    "e2e:server": "tsx server/scripts/e2e-server.ts"
+    "e2e:server": "tsx server/scripts/e2e-server.ts",
+    "seed": "npm run seed -w server --"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

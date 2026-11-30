@@ -10,7 +10,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "test:unit": "vitest run tests/unit",
-    "test:api": "vitest run tests/api-core.test.ts tests/api-chat.test.ts"
+    "test:api": "vitest run tests/api-core.test.ts tests/api-chat.test.ts",
+    "seed": "tsx scripts/seed.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.14.0",
