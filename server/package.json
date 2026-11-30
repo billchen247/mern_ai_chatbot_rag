@@ -1,0 +1,32 @@
+{
+  "name": "server",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=../.env src/index.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "tsx src/index.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:api": "vitest run tests/api-core.test.ts tests/api-chat.test.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.14.0",
+    "@google/genai": "3.6.1",
+    "argon2": "0.45.2",
+    "cookie-parser": "1.4.7",
+    "express": "5.3.0",
+    "express-rate-limit": "8.7.5",
+    "helmet": "8.3.0",
+    "jsonwebtoken": "9.0.3",
+    "mammoth": "1.13.0",
+    "mongoose": "9.13.1",
+    "multer": "2.5.0",
+    "openai": "7.65.0",
+    "pdfjs-dist": "6.5.438",
+    "tsx": "4.23.15",
+    "zod": "4.6.7"
+  }
+}

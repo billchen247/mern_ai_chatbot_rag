@@ -1,0 +1,37 @@
+# Single Render Node web service: Express serves the API (/api/v1) and the built React app (client/dist).
+services:
+  - type: web
+    name: ai-knowledge-chatbot
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: AI_MODE
+        value: live
+      - key: NODE_VERSION
+        value: 22
+      - key: ACCESS_TOKEN_TTL
+        value: 15m
+      - key: REFRESH_TOKEN_TTL
+        value: 7d
+      - key: VECTOR_SEARCH
+        value: atlas
+      # Set to your service URL, e.g. https://ai-knowledge-chatbot.onrender.com
+      - key: CLIENT_ORIGIN
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
