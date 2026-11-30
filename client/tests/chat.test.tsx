@@ -7,7 +7,7 @@ import { json, sseResponse, stubFetch } from './helpers';
 
 const providers = [
   { id: 'openai', displayName: 'OpenAI', available: true, capabilities: { chat: true, streaming: true, embedding: true }, models: [{ id: 'gpt-4o-mini', displayName: 'GPT-4o mini' }] },
-  { id: 'gemini', displayName: 'Google Gemini', available: false, unavailableReason: 'Set GEMINI_API_KEY', capabilities: { chat: true, streaming: true, embedding: false }, models: [{ id: 'gemini-2.5-flash', displayName: 'Gemini Flash' }] },
+  { id: 'gemini', displayName: 'Google Gemini', available: false, unavailableReason: 'Set GEMINI_API_KEY', capabilities: { chat: true, streaming: true, embedding: false }, models: [{ id: 'gemini-3.8-flash', displayName: 'Gemini Flash' }] },
 ];
 const source = { sourceId: 'S1', documentId: 'd1', documentName: 'atlantis.txt', chunkId: 'c1', page: 2, content: 'Poseidonia is the capital of Atlantis.', score: 0.9 };
 

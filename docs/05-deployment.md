@@ -3,7 +3,7 @@
 ## 1. Prerequisites
 - Node.js **22+**
 - MongoDB: local/Docker for dev, **MongoDB Atlas** for production (Vector Search required)
-- API keys (production): `OPENAI_API_KEY` (chat + embeddings, required for knowledge bases), optional `GEMINI_API_KEY`, `ANTHROPIC_API_KEY`
+- API keys (production): `OPENAI_API_KEY` (chat + embeddings, required for knowledge bases), optional `GEMINI_API_KEY`, `ANTHROPIC_API_KEY`, `OPENROUTER_API_KEY`
 
 ## 2. Environment variables
 
@@ -18,7 +18,7 @@
 | `COOKIE_SECURE` | true in prod | |
 | `AUTH_RATE_LIMIT_MAX` | `20` | per IP per 15 min |
 | `AI_MODE` | `live` (`.env.example` sets `mock`) | `mock` forbidden in production |
-| `OPENAI_API_KEY`, `GEMINI_API_KEY`, `ANTHROPIC_API_KEY` | – | missing key ⇒ provider shown unavailable |
+| `OPENAI_API_KEY`, `GEMINI_API_KEY`, `ANTHROPIC_API_KEY`, `OPENROUTER_API_KEY` | – | missing key ⇒ provider shown unavailable |
 | `RAG_MIN_SCORE` | `0.35` | relevance cut-off 0..1 |
 | `VECTOR_SEARCH` | `atlas` in prod, `local` otherwise | |
 | `STATIC_DIR` | `client/dist` | override SPA path |

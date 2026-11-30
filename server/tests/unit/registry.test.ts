@@ -27,6 +27,14 @@ describe('provider registry', () => {
     expect(a.capabilities.embedding).toBe(false);
   });
 
+  it('exposes OpenRouter as chat-only and resolves it when keyed', () => {
+    const reg = new ProviderRegistry(loadConfig({ ...base, OPENROUTER_API_KEY: 'k' }));
+    const o = reg.list().find((p) => p.id === 'openrouter')!;
+    expect(o.available).toBe(true);
+    expect(o.capabilities.embedding).toBe(false);
+    expect(reg.getChatModel('openrouter', 'openai/gpt-4o-mini').providerId).toBe('openrouter');
+  });
+
   it('rejects unknown models and unavailable providers', () => {
     const reg = new ProviderRegistry(loadConfig({ ...base }));
     expect(() => reg.getChatModel('nope', 'x')).toThrow(/Unknown chat provider/);
@@ -38,7 +46,7 @@ describe('provider registry', () => {
   it('resolves chat and 1536-d embedding models in mock mode', () => {
     const reg = new ProviderRegistry(loadConfig({ ...base, AI_MODE: 'mock' }));
     expect(reg.list().every((p) => p.available)).toBe(true);
-    expect(reg.getChatModel('gemini', 'gemini-2.5-flash').providerId).toBe('gemini');
+    expect(reg.getChatModel('gemini', 'gemini-3.8-flash').providerId).toBe('gemini');
     expect(reg.getEmbeddingModel().dimensions).toBe(1536);
   });
 });

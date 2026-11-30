@@ -8,7 +8,7 @@ React + Vite + Tailwind frontend and Express + MongoDB backend with multi-provid
 client/   React 19, React Router, Context + hooks, fetch-based SSE parsing, Tailwind v4
 server/   Express 5, Mongoose, Zod
   src/routes → controllers → services → models      (HTTP layer is thin)
-  src/ai        ChatModel / EmbeddingModel interfaces, static catalog, ProviderRegistry, adapters (openai, gemini, anthropic, mock)
+  src/ai        ChatModel / EmbeddingModel interfaces, static catalog, ProviderRegistry, adapters (openai, gemini, anthropic, openrouter, mock)
   src/rag       extract (pdfjs-dist, mammoth), chunker, embedding checks, retriever (Atlas + local cosine), prompt, citations
 shared/   contracts.ts – SSE event payloads and DTOs shared by client and server
 e2e/      Playwright happy-path test
@@ -34,13 +34,13 @@ cp .env.example .env     # set JWT secrets (openssl rand -hex 32); AI_MODE=mock 
 npm run dev              # API on :3000, Vite on http://localhost:5173 (proxies /api)
 ```
 
-For real providers set `AI_MODE=live` plus `OPENAI_API_KEY` / `GEMINI_API_KEY` / `ANTHROPIC_API_KEY`. Providers without keys appear as unavailable in the UI. Embeddings (needed for knowledge bases) require `OPENAI_API_KEY`.
+For real providers set `AI_MODE=live` plus `OPENAI_API_KEY` / `GEMINI_API_KEY` / `ANTHROPIC_API_KEY` / `OPENROUTER_API_KEY`. Providers without keys appear as unavailable in the UI. Embeddings (needed for knowledge bases) require `OPENAI_API_KEY`.
 
 Production-style run: `npm run build && NODE_ENV=production npm start` (needs real env, `AI_MODE=live`).
 
 ## Environment variables
 
-See `.env.example` for all variables: `NODE_ENV`, `PORT`, `MONGODB_URI`, `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `ACCESS_TOKEN_TTL`, `REFRESH_TOKEN_TTL`, `AI_MODE`, `OPENAI_API_KEY`, `GEMINI_API_KEY`, `ANTHROPIC_API_KEY`, `CLIENT_ORIGIN`, `COOKIE_SECURE`, `AUTH_RATE_LIMIT_MAX`, `RAG_MIN_SCORE`, `VECTOR_SEARCH`. The server refuses to start with `AI_MODE=mock` and `NODE_ENV=production`.
+See `.env.example` for all variables: `NODE_ENV`, `PORT`, `MONGODB_URI`, `JWT_ACCESS_SECRET`, `JWT_REFRESH_SECRET`, `ACCESS_TOKEN_TTL`, `REFRESH_TOKEN_TTL`, `AI_MODE`, `OPENAI_API_KEY`, `GEMINI_API_KEY`, `ANTHROPIC_API_KEY`, `OPENROUTER_API_KEY`, `CLIENT_ORIGIN`, `COOKIE_SECURE`, `AUTH_RATE_LIMIT_MAX`, `RAG_MIN_SCORE`, `VECTOR_SEARCH`. The server refuses to start with `AI_MODE=mock` and `NODE_ENV=production`.
 
 ## Testing
 

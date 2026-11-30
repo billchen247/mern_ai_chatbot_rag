@@ -62,7 +62,7 @@ describe('model catalog', () => {
     const r = await u.agent.get('/api/v1/models');
     expect(r.status).toBe(200);
     const ids = r.body.providers.map((p: any) => p.id);
-    expect(ids).toEqual(expect.arrayContaining(['openai', 'gemini', 'anthropic']));
+    expect(ids).toEqual(expect.arrayContaining(['openai', 'gemini', 'anthropic', 'openrouter']));
     expect(r.body.providers[0]).toMatchObject({ available: true, capabilities: { chat: true, streaming: true } });
   });
 
@@ -78,7 +78,7 @@ describe('model catalog', () => {
     expect(JSON.stringify(models)).not.toContain('sk-secret-test-key');
 
     const conv = (await u.agent.post('/api/v1/conversations').set(u.h).send({})).body.conversation.id;
-    const r = await u.agent.post(`/api/v1/conversations/${conv}/messages`).set(u.h).send({ content: 'hi', providerId: 'gemini', modelId: 'gemini-2.5-flash', mode: 'general' });
+    const r = await u.agent.post(`/api/v1/conversations/${conv}/messages`).set(u.h).send({ content: 'hi', providerId: 'gemini', modelId: 'gemini-3.8-flash', mode: 'general' });
     expect(r.status).toBe(503);
     expect(r.body.error.code).toBe('PROVIDER_UNAVAILABLE');
   });
@@ -203,7 +203,7 @@ describe('knowledge-base chat (RAG)', () => {
     const u = await registerUser(app);
     const kbId = await knowledgeBaseWith(u, DOC);
     const conv = await newConversation(u);
-    const { events } = await send(u, conv, { content: 'What is the capital of Atlantis?', mode: 'knowledge', knowledgeBaseId: kbId, providerId: 'gemini', modelId: 'gemini-2.5-flash' });
+    const { events } = await send(u, conv, { content: 'What is the capital of Atlantis?', mode: 'knowledge', knowledgeBaseId: kbId, providerId: 'gemini', modelId: 'gemini-3.8-flash' });
 
     const done = events.find((e) => e.event === 'done')!.data;
     expect(done.content).toContain('[S1]');

@@ -7,6 +7,7 @@ import { MockChatModel, MockEmbeddingModel } from './providers/mock';
 import { OpenAIChatModel, OpenAIEmbeddingModel } from './providers/openai';
 import { GeminiChatModel } from './providers/gemini';
 import { AnthropicChatModel } from './providers/anthropic';
+import { OpenRouterChatModel } from './providers/openrouter';
 
 export interface ProviderFactories {
   chat(provider: CatalogProvider, modelId: string, config: Config): ChatModel;
@@ -24,6 +25,8 @@ export const defaultFactories: ProviderFactories = {
         return new GeminiChatModel(key, modelId);
       case 'anthropic':
         return new AnthropicChatModel(key, modelId, Number(provider.options.anthropic.maxTokens));
+      case 'openrouter':
+        return new OpenRouterChatModel(key, modelId);
     }
   },
   embedding(config) {

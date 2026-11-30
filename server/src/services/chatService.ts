@@ -166,7 +166,7 @@ export class ChatService {
       const known = err instanceof AppError;
       const code = known ? err.code : 'PROVIDER_ERROR';
       const message = known ? err.message : 'The AI provider returned an error. Please try again.';
-      logger.error('Chat generation failed', { name: err?.name, status: err?.status, code });
+      logger.error('Chat generation failed', { name: err?.name, status: err?.status, code, message: err?.message });
       await this.save(p, { content, status: 'error', errorCode: code }).catch(() => undefined);
       emit({ event: 'error', data: { code, message, messageId } });
     }

@@ -15,6 +15,7 @@ export interface Config {
   openaiApiKey?: string;
   geminiApiKey?: string;
   anthropicApiKey?: string;
+  openrouterApiKey?: string;
   trustedOrigins: string[];
   cookieSecure: boolean;
   rateLimitMax: number;
@@ -76,6 +77,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     openaiApiKey: env.OPENAI_API_KEY || undefined,
     geminiApiKey: env.GEMINI_API_KEY || undefined,
     anthropicApiKey: env.ANTHROPIC_API_KEY || undefined,
+    openrouterApiKey: env.OPENROUTER_API_KEY || undefined,
     trustedOrigins: (env.CLIENT_ORIGIN ?? 'http://localhost:5173')
       .split(',')
       .map((s) => s.trim().replace(/\/$/, ''))

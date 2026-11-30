@@ -81,7 +81,7 @@ Base path: `/api/v1`. JSON unless noted. Types live in `shared/contracts.ts`.
   "unavailableReason": "Set ANTHROPIC_API_KEY on the server to enable Anthropic Claude.", "...": "..."
 }] }
 ```
-Catalog: OpenAI (`gpt-4o-mini`, `gpt-4o`), Gemini (`gemini-2.5-flash`, `gemini-2.5-pro`), Anthropic (`claude-sonnet-5-5`, `claude-haiku-5-5`).
+Catalog: OpenAI (`gpt-4o-mini`, `gpt-4o`), Gemini (`gemini-3.8-flash`, `gemini-3.1-pro-preview`), Anthropic (`claude-sonnet-5-5`, `claude-haiku-5-5`).
 
 ### Send message (SSE)
 `POST /conversations/:id/messages`
